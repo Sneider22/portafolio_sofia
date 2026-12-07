@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { ThemeProvider } from './context/ThemeContext';
+import { LangProvider } from './i18n';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { CustomCursor } from './components/CustomCursor';
@@ -15,6 +16,7 @@ import { ScrollToTop } from './components/ScrollToTop';
 function App() {
   return (
     <ThemeProvider>
+      <LangProvider>
       <MotionConfig reducedMotion="user">
         <Router>
           <div className="relative flex min-h-screen flex-col justify-between bg-bg text-fg transition-colors duration-300">
@@ -38,6 +40,7 @@ function App() {
           </div>
         </Router>
       </MotionConfig>
+      </LangProvider>
     </ThemeProvider>
   );
 }

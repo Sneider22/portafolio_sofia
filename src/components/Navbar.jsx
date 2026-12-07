@@ -3,12 +3,14 @@ import { Link, useLocation } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
 import { AnimatePresence, motion } from 'framer-motion';
 import { profile, activeSocials } from '../data/profile';
+import { useT } from '../i18n';
+import { LangSwitch } from './LangSwitch';
 
-const navLinks = [
-  { name: 'Inicio', path: '/' },
-  { name: 'Proyectos', path: '/proyectos' },
-  { name: 'Sobre mí', path: '/sobre-mi' },
-  { name: 'Contacto', path: '/contacto' },
+const NAV = [
+  { key: 'home', path: '/' },
+  { key: 'projects', path: '/proyectos' },
+  { key: 'about', path: '/sobre-mi' },
+  { key: 'contact', path: '/contacto' },
 ];
 
 const ThemeIcon = ({ theme }) => (
@@ -51,6 +53,8 @@ const ThemeIcon = ({ theme }) => (
 
 export const Navbar = () => {
   const { theme, toggleTheme } = useTheme();
+  const t = useT();
+  const navLinks = NAV.map((link) => ({ ...link, name: t.nav[link.key] }));
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
@@ -130,9 +134,10 @@ export const Navbar = () => {
           </ul>
 
           <div className="flex items-center gap-1">
+            <LangSwitch className="hidden md:flex" />
             <button
               onClick={toggleTheme}
-              aria-label="Cambiar tema"
+              aria-label={t.toggleTheme}
               className="hover-target flex h-11 w-11 items-center justify-center opacity-75 transition-opacity hover:opacity-100"
             >
               <ThemeIcon theme={theme} />
@@ -142,7 +147,7 @@ export const Navbar = () => {
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="hover-target group flex h-11 w-11 flex-col items-end justify-center gap-[6px] md:hidden"
-              aria-label="Abrir menú"
+              aria-label={t.openMenu}
               aria-expanded={mobileMenuOpen}
             >
               <span className={`h-px w-6 bg-current transition-all duration-300 ${mobileMenuOpen ? 'translate-y-[7px] rotate-45' : ''}`} />
@@ -190,9 +195,10 @@ export const Navbar = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.5, duration: 0.4 }}
-              className="absolute inset-x-6 flex flex-wrap gap-x-6 gap-y-2 eyebrow text-muted"
+              className="absolute inset-x-6 flex flex-wrap items-center gap-x-6 gap-y-2 eyebrow text-muted"
               style={{ bottom: 'max(2rem, env(safe-area-inset-bottom))' }}
             >
+              <LangSwitch className="-ml-2 w-full text-fg" />
               <a href={`mailto:${profile.email}`} className="py-2">{profile.email}</a>
               {activeSocials.map(([name, url]) => (
                 <a key={name} href={url} target="_blank" rel="noopener noreferrer" className="py-2">{name}</a>

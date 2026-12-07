@@ -2,11 +2,13 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Img } from './Img';
 import { Reveal } from './Reveal';
+import { useT } from '../i18n';
 
 export const ProjectCard = ({ project, index }) => {
+  const t = useT();
   return (
     <Reveal delay={(index % 3) * 0.08} className="group">
-      <Link to={`/proyecto/${project.slug}`} data-cursor="ver" className="hover-target block">
+      <Link to={`/proyecto/${project.slug}`} data-cursor={t.cursorView} className="hover-target block">
         <div className="relative aspect-[4/3] overflow-hidden bg-surface">
           <Img
             path={project.heroImage}

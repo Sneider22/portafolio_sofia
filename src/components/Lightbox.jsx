@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { useT } from '../i18n';
 
 // Las imágenes entran desde el lado hacia el que se avanza, como en un carrusel de Instagram
 const slide = {
@@ -208,6 +209,7 @@ const ZoomableImage = ({ src, alt, onSwipe }) => {
 };
 
 export const Lightbox = ({ isOpen, images = [], currentIndex = 0, onPrev, onNext, onClose }) => {
+  const t = useT();
   const [direction, setDirection] = useState(0);
   const multiple = images.length > 1;
 
@@ -261,7 +263,7 @@ export const Lightbox = ({ isOpen, images = [], currentIndex = 0, onPrev, onNext
             <button
               onClick={onClose}
               className="w-10 h-10 flex items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
-              aria-label="Cerrar"
+              aria-label={t.close}
             >
               <X size={20} strokeWidth={1.75} />
             </button>
@@ -282,7 +284,7 @@ export const Lightbox = ({ isOpen, images = [], currentIndex = 0, onPrev, onNext
               >
                 <ZoomableImage
                   src={currentImage}
-                  alt={`Imagen ${currentIndex + 1}`}
+                  alt={t.image(currentIndex + 1)}
                   onSwipe={multiple ? (dir) => (dir > 0 ? next() : prev()) : undefined}
                 />
               </motion.div>
@@ -296,7 +298,7 @@ export const Lightbox = ({ isOpen, images = [], currentIndex = 0, onPrev, onNext
                     prev();
                   }}
                   className={`${navButton} left-6`}
-                  aria-label="Anterior"
+                  aria-label={t.previous}
                 >
                   <ChevronLeft size={22} strokeWidth={1.75} />
                 </button>
@@ -306,7 +308,7 @@ export const Lightbox = ({ isOpen, images = [], currentIndex = 0, onPrev, onNext
                     next();
                   }}
                   className={`${navButton} right-6`}
-                  aria-label="Siguiente"
+                  aria-label={t.next}
                 >
                   <ChevronRight size={22} strokeWidth={1.75} />
                 </button>

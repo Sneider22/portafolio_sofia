@@ -3,11 +3,13 @@ import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Img } from './Img';
 import { Reveal, EASE } from './Reveal';
+import { useT } from '../i18n';
 
 // Fila grande de proyecto para la portada: imagen con efecto de profundidad
 // al hacer scroll y texto al lado. En escritorio alterna izquierda/derecha.
 export const ProjectRow = ({ project, index }) => {
   const ref = useRef(null);
+  const t = useT();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
   const y = useTransform(scrollYProgress, [0, 1], ['-8%', '8%']);
   const flipped = index % 2 === 1;
@@ -16,7 +18,7 @@ export const ProjectRow = ({ project, index }) => {
     <article ref={ref} className="grid items-end gap-6 md:grid-cols-12 md:gap-10">
       <Link
         to={`/proyecto/${project.slug}`}
-        data-cursor="ver"
+        data-cursor={t.cursorView}
         className={`hover-target group block md:col-span-8 ${flipped ? 'md:order-last' : ''}`}
       >
         <motion.div
@@ -53,7 +55,7 @@ export const ProjectRow = ({ project, index }) => {
           to={`/proyecto/${project.slug}`}
           className="hover-target group mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-medium"
         >
-          <span className="link-line">Ver proyecto</span>
+          <span className="link-line">{t.viewProject}</span>
           <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
         </Link>
       </Reveal>

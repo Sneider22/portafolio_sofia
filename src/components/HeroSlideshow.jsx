@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { projectsData } from '../data/projectsData';
+import { useProjects, useT } from '../i18n';
 import { profile } from '../data/profile';
 import { Img } from './Img';
 import { LineReveal, EASE } from './Reveal';
@@ -11,6 +11,8 @@ const DURATION = 6; // segundos por imagen
 // Portada a pantalla completa: los renders van cambiando con un zoom lento
 export const HeroSlideshow = () => {
   const [index, setIndex] = useState(0);
+  const projectsData = useProjects();
+  const t = useT();
   const project = projectsData[index];
 
   useEffect(() => {
@@ -55,7 +57,7 @@ export const HeroSlideshow = () => {
           className="mb-5 flex items-center gap-3 text-[13px] font-semibold uppercase tracking-[0.22em] text-white [text-shadow:0_1px_12px_rgba(0,0,0,0.55)] sm:text-[15px]"
         >
           <span className="h-[2px] w-10 bg-accent" />
-          Portafolio de arquitectura
+          {t.heroEyebrow}
         </motion.p>
         <h1 className="font-serif text-[clamp(3.6rem,13vw,10rem)] font-medium leading-[0.88] tracking-tight">
           <LineReveal
@@ -70,7 +72,7 @@ export const HeroSlideshow = () => {
           transition={{ delay: 0.9, duration: 1, ease: EASE }}
           className="mt-5 max-w-md text-base leading-relaxed text-white/90 [text-shadow:0_1px_10px_rgba(0,0,0,0.5)] sm:text-lg"
         >
-          Espacios que dialogan con la luz, la materia y el entorno.
+          {t.heroSub}
         </motion.p>
       </div>
 
@@ -99,7 +101,7 @@ export const HeroSlideshow = () => {
               <button
                 key={p.slug}
                 onClick={() => setIndex(i)}
-                aria-label={`Ver ${p.title}`}
+                aria-label={t.viewNamed(p.title)}
                 className="hover-target flex h-8 items-center"
               >
                 <span className="relative block h-[2px] w-6 overflow-hidden bg-white/30 sm:w-10">

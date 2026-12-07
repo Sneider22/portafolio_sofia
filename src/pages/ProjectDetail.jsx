@@ -1,27 +1,27 @@
 import React, { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { projectsData, getProjectNeighbors } from '../data/projectsData';
+import { useProjects, useT } from '../i18n';
 import { full } from '../lib/images';
 import { Lightbox } from '../components/Lightbox';
 import { Img } from '../components/Img';
 import { Reveal, LineReveal, EASE } from '../components/Reveal';
 
-const SectionTitle = ({ index, title, count }) => (
+const SectionTitle = ({ index, title, count, t }) => (
   <Reveal className="mb-8 flex items-baseline justify-between gap-4 border-t border-line pt-6 md:mb-10">
     <h2 className="flex items-baseline gap-4 font-serif text-3xl font-medium md:text-5xl">
       <span className="font-serif text-2xl italic text-accent md:text-3xl">{index}</span>
       {title}
     </h2>
     <span className="eyebrow text-muted">
-      {String(count).padStart(2, '0')} {count === 1 ? 'imagen' : 'imágenes'}
+      {String(count).padStart(2, '0')} {t.imageCount(count)}
     </span>
   </Reveal>
 );
 
 // Cuadrícula de imágenes que abren el visor al tocarlas.
 // `drawing` = planos y bocetos: fondo blanco y la imagen completa, sin recortar.
-const Gallery = ({ images, title, onOpen, drawing = false, featureFirst = false }) => (
+const Gallery = ({ images, title, onOpen, t, drawing = false, featureFirst = false }) => (
   <div className="grid grid-cols-2 gap-3 md:gap-5">
     {images.map((path, i) => {
       // La primera ocupa todo el ancho (si featureFirst) y, si sobra una suelta al final, también
@@ -32,7 +32,7 @@ const Gallery = ({ images, title, onOpen, drawing = false, featureFirst = false 
           <button
             onClick={() => onOpen(i)}
             data-cursor="zoom"
-            aria-label={`Ampliar ${title} ${i + 1}`}
+            aria-label={t.enlarge(title, i + 1)}
             className={`hover-target group block w-full overflow-hidden ${
               drawing ? 'bg-white p-2 md:p-4' : 'bg-surface'
             } ${big ? 'aspect-[16/10]' : 'aspect-[4/3]'}`}
@@ -54,6 +54,8 @@ const Gallery = ({ images, title, onOpen, drawing = false, featureFirst = false 
 
 export const ProjectDetail = () => {
   const { slug } = useParams();
+  const projectsData = useProjects();
+  const t = useT();
   const [lightbox, setLightbox] = useState({ isOpen: false, images: [], index: 0 });
 
   const project = projectsData.find((p) => p.slug === slug);
@@ -61,25 +63,29 @@ export const ProjectDetail = () => {
   if (!project) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center px-6 pt-24 text-center">
-        <h1 className="mb-6 font-serif text-4xl">Proyecto no encontrado</h1>
+        <h1 className="mb-6 font-serif text-4xl">{t.notFound}</h1>
         <Link to="/proyectos" className="hover-target link-line eyebrow !text-sm">
-          Volver a proyectos
+          {t.backToProjects}
         </Link>
       </div>
     );
   }
 
-  const { prev, next } = getProjectNeighbors(project.slug);
+  // Anterior y siguiente, en el mismo orden de la lista
+  const i = projectsData.indexOf(project);
+  const n = projectsData.length;
+  const prev = projectsData[(i - 1 + n) % n];
+  const next = projectsData[(i + 1) % n];
   const number = String(projectsData.indexOf(project) + 1).padStart(2, '0');
 
   const open = (list) => (index) =>
     setLightbox({ isOpen: true, images: list.map(full), index });
 
   const facts = [
-    { label: 'Tipología', value: project.category },
-    project.location && { label: 'Ubicación', value: project.location },
-    { label: 'Renders', value: project.renders.length },
-    { label: 'Planos', value: project.blueprints.length },
+    { label: t.typology, value: project.category },
+    project.location && { label: t.location, value: project.location },
+    { label: t.renders, value: project.renders.length },
+    { label: t.drawings, value: project.blueprints.length },
   ].filter(Boolean);
 
   return (
@@ -101,13 +107,13 @@ export const ProjectDetail = () => {
             to="/proyectos"
             className="hover-target group mb-6 inline-flex min-h-11 items-center gap-2 eyebrow text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.5)] hover:text-white"
           >
-            <span className="transition-transform group-hover:-translate-x-1">←</span> Proyectos
+            <span className="transition-transform group-hover:-translate-x-1">←</span> {t.nav.projects}
           </Link>
           <p className="eyebrow text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.5)]">
             {number} — {project.category}
           </p>
           <h1 className="mt-3 font-serif text-[clamp(2.8rem,9vw,7.5rem)] font-medium leading-[0.95] tracking-tight">
-            <LineReveal animateOnMount delay={0.3} lines={[project.title]} />
+            <LineReveal key={project.title} animateOnMount delay={0.3} lines={[project.title]} />
           </h1>
         </div>
       </section>
@@ -133,27 +139,27 @@ export const ProjectDetail = () => {
 
         {/* ── Renders ──────────────────────────────────── */}
         <section className="pb-16 md:pb-24">
-          <SectionTitle index="01" title="Renders" count={project.renders.length} />
-          <Gallery images={project.renders} title="Render" onOpen={open(project.renders)} featureFirst />
+          <SectionTitle index="01" title={t.renders} count={project.renders.length} t={t} />
+          <Gallery images={project.renders} title={t.render} onOpen={open(project.renders)} t={t} featureFirst />
         </section>
 
         {/* ── Planos ───────────────────────────────────── */}
         <section className="pb-16 md:pb-24">
-          <SectionTitle index="02" title="Planos" count={project.blueprints.length} />
-          <Gallery images={project.blueprints} title="Plano" onOpen={open(project.blueprints)} drawing />
+          <SectionTitle index="02" title={t.drawings} count={project.blueprints.length} t={t} />
+          <Gallery images={project.blueprints} title={t.drawing} onOpen={open(project.blueprints)} t={t} drawing />
         </section>
 
         {/* ── Concepto ─────────────────────────────────── */}
         <section className="pb-16 md:pb-24">
-          <SectionTitle index="03" title="Concepto" count={project.concepts.length} />
-          <Gallery images={project.concepts} title="Concepto" onOpen={open(project.concepts)} drawing />
+          <SectionTitle index="03" title={t.concept} count={project.concepts.length} t={t} />
+          <Gallery images={project.concepts} title={t.concept} onOpen={open(project.concepts)} t={t} drawing />
         </section>
       </div>
 
       {/* ── Siguiente proyecto ─────────────────────────── */}
       <Link
         to={`/proyecto/${next.slug}`}
-        data-cursor="ver"
+        data-cursor={t.cursorView}
         className="hover-target group relative block h-[55svh] min-h-[360px] overflow-hidden bg-black text-white"
       >
         <Img
@@ -163,7 +169,7 @@ export const ProjectDetail = () => {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 mx-auto max-w-7xl px-5 pb-10 md:px-8 md:pb-14">
-          <p className="eyebrow text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.5)]">Siguiente proyecto</p>
+          <p className="eyebrow text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.5)]">{t.nextProject}</p>
           <p className="mt-3 flex items-baseline gap-4 font-serif text-[clamp(2.5rem,8vw,6.5rem)] font-medium leading-none tracking-tight">
             {next.title}
             <span className="text-3xl transition-transform duration-500 group-hover:translate-x-2 md:text-5xl">→</span>
