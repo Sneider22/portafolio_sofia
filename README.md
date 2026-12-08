@@ -4,10 +4,10 @@
 
 Portafolio web que reúne cinco proyectos académicos de arquitectura en Caracas, cada uno con sus renders, planos y conceptos.
 
-![React](https://img.shields.io/badge/React_18-0D233A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![Vite](https://img.shields.io/badge/Vite-0D233A?style=for-the-badge&logo=vite&logoColor=A78BFA)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-0D233A?style=for-the-badge&logo=tailwindcss&logoColor=38BDF8)
-![Framer Motion](https://img.shields.io/badge/Framer_Motion-0D233A?style=for-the-badge&logo=framer&logoColor=white)
+![React](docs/badges/react-18.svg)
+![Vite](docs/badges/vite.svg)
+![Tailwind CSS](docs/badges/tailwind-css.svg)
+![Framer Motion](docs/badges/framer-motion.svg)
 
 </div>
 
